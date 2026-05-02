@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAF - Jasa Bantu Salatiga</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* Variabel Warna */
+        :root {
+            --primary-blue: #1e3a8a;
+            --light-blue: #eff6ff;
+            --accent-blue: #3b82f6;
+            --white: #ffffff;
+            --text-dark: #1f2937;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--light-blue);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        nav {
+            background-color: var(--primary-blue);
+            color: var(--white);
+            padding: 1rem;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        /* Hero Section */
+        header {
+            padding: 3rem 1rem;
+            text-align: center;
+            background: linear-gradient(rgba(30, 58, 138, 0.8), rgba(30, 58, 138, 0.8)), url('https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&q=80&w=1000') no-repeat center/cover;
+            color: white;
+        }
+
+        header h1 { font-size: 2.5rem; margin-bottom: 10px; }
+
+        /* Info Section */
+        .container {
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 20px;
+        }
+
+        .card {
+            background: var(--white);
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            margin-bottom: 20px;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+        }
+
+        .info-item i {
+            color: var(--accent-blue);
+            margin-right: 10px;
+        }
+
+        /* Form / Order Area */
+        .order-box {
+            text-align: center;
+            padding: 30px;
+            background: var(--white);
+            border: 2px solid var(--accent-blue);
+        }
+
+        .btn-order {
+            display: inline-block;
+            background-color: #25d366; /* WhatsApp Green */
+            color: white;
+            padding: 15px 30px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: transform 0.3s ease;
+            margin-top: 20px;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);
+        }
+
+        .btn-order:hover {
+            transform: scale(1.05);
+            background-color: #128c7e;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 600px) {
+            header h1 { font-size: 1.8rem; }
+            .container { padding: 15px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <h2>FAF Salatiga</h2>
+    </nav>
+
+    <header>
+        <h1>Solusi Bantuan Terpercaya</h1>
+        <p>Melayani area Salatiga dan sekitarnya dengan sepenuh hati.</p>
+    </header>
+
+    <div class="container">
+        <!-- Jadwal Operasional -->
+        <div class="card">
+            <h3><i class="fas fa-clock"></i> Jam Operasional</h3>
+            <hr style="margin: 10px 0; border: 0; border-top: 1px solid #eee;">
+            <div class="info-grid">
+                <div class="info-item">
+                    <strong>Senin - Jumat:</strong><br>
+                    16.00 - 21.00 WIB
+                </div>
+                <div class="info-item">
+                    <strong>Sabtu - Minggu:</strong><br>
+                    07.00 - 20.00 WIB
+                </div>
+            </div>
+        </div>
+
+        <!-- Lokasi -->
+        <div class="card">
+            <h3><i class="fas fa-map-marker-alt"></i> Area Layanan</h3>
+            <p>Salatiga & Sekitarnya</p>
+        </div>
+
+        <!-- Tombol Order -->
+        <div class="card order-box">
+            <h3>Butuh Bantuan Sekarang?</h3>
+            <p>Klik tombol di bawah untuk terhubung langsung ke WhatsApp kami.</p>
+            
+            <a href="#" id="waLink" class="btn-order">
+                <i class="fab fa-whatsapp"></i> Pesan Jasa Sekarang
+            </a>
+        </div>
+    </div>
+
+    <footer>
+        &copy; 2026 FAF Jasa Bantu Salatiga. All rights reserved.
+    </footer>
+
+    <script>
+        // Konfigurasi WhatsApp
+        const phone = "6285848951759";
+        const btn = document.getElementById('waLink');
+
+        // Template teks order
+        const text = "Halo FAF, saya ingin order jasa bantu.\n\n" +
+                     "Nama: \n" +
+                     "Lokasi: \n" +
+                     "Jam Order: \n" +
+                     "Jenis Jasa: ";
+
+        // Encode teks untuk URL
+        const encodedText = encodeURIComponent(text);
+        
+        // Pasang link ke tombol
+        btn.href = `https://wa.me/${phone}?text=${encodedText}`;
+    </script>
+
+</body>
+</html>
